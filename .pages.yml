@@ -1,0 +1,32 @@
+# Settings for Pages CMS, the form editor for your guides.
+media:
+  - name: guides
+    label: Guide PDFs
+    input: public/guides
+    output: /guides
+    extensions: [pdf]
+  - name: covers
+    label: Cover images
+    input: public/covers
+    output: /covers
+    extensions: [jpg, jpeg, png, webp]
+content:
+  - name: guides
+    label: Guides
+    type: collection
+    path: content/guides
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title
+      fields: [title, category, active]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Short description, type: text, required: true }
+      - { name: category, label: Category, type: string, required: true }
+      - { name: cover, label: Thumbnail (optional), type: image, options: { media: covers } }
+      - { name: pdf, label: Upload PDF, type: file, options: { media: guides } }
+      - { name: link, label: Or paste a link (starts with https), type: string }
+      - { name: date, label: Publication date, type: date }
+      - { name: featured, label: Show first, type: boolean }
+      - { name: active, label: Visible on website, type: boolean, default: true }
